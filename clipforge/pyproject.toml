@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clipforge"
+version = "0.1.0"
+description = "Cross-platform (macOS/Windows/Linux) tool that turns long videos into captioned vertical short clips."
+requires-python = ">=3.10"
+dependencies = [
+  "faster-whisper>=1.0",
+  "anthropic>=0.40",
+  "opencv-python-headless>=4.9,<5",
+  "numpy>=1.26",
+  "imageio-ffmpeg>=0.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyinstaller>=6"]
+
+[project.scripts]
+clipforge = "clipforge.cli:main"
+clipforge-gui = "clipforge.gui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
